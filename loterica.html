@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1d9e6c" id="theme-color-meta" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Loterias" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Geradores de Loteria — Mega-Sena, Dupla Sena e Lotofácil" />
+    <meta property="og:description" content="Gerador de combinações para Mega-Sena, Mega da Virada, Dupla Sena e Lotofácil com valores oficiais e frequência de 10 anos." />
+    <meta property="og:image" content="icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="icons/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <title>Geradores de Loteria — Mega-Sena, Dupla Sena e Lotofácil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+        min-height: 2.25rem;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      :root {
+        --bg: #f4f5f2;
+        --surface: #ffffff;
+        --surface-2: #eceee9;
+        --ink: #17211b;
+        --ink-soft: #4c5a51;
+        --line: #d8dcd4;
+        --mega: #1d9e6c;
+        --mega-dark: #0f7a50;
+        --dupla: #b03a7d;
+        --dupla-dark: #8c2560;
+        --loto: #7d3fb5;
+        --loto-dark: #5f2b8f;
+        --fix: #d97706;
+        --fix-ink: #ffffff;
+        --accent: var(--mega);
+        --accent-dark: var(--mega-dark);
+        --shadow: 0 10px 30px rgba(23, 33, 27, .10);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #10140f;
+          --surface: #1a201a;
+          --surface-2: #242b24;
+          --ink: #eef2ec;
+          --ink-soft: #a9b6a9;
+          --line: #333d33;
+          --mega: #2fbf85;
+          --mega-dark: #25a26e;
+          --dupla: #d45b9c;
+          --dupla-dark: #b03a7d;
+          --loto: #a76fe0;
+          --loto-dark: #8a4fc4;
+          --fix: #f59e0b;
+          --fix-ink: #17211b;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #10140f;
+        --surface: #1a201a;
+        --surface-2: #242b24;
+        --ink: #eef2ec;
+        --ink-soft: #a9b6a9;
+        --line: #333d33;
+        --mega: #2fbf85;
+        --mega-dark: #25a26e;
+        --dupla: #d45b9c;
+        --dupla-dark: #b03a7d;
+        --loto: #a76fe0;
+        --loto-dark: #8a4fc4;
+        --fix: #f59e0b;
+        --fix-ink: #17211b;
+        --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3, .ball, .stat-num { font-family: "Sora", "Archivo", system-ui, sans-serif; }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: calc(24px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+      }
+
+      /* ---------- Topbar / Intro ---------- */
+      .topbar {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      }
+      .intro { max-width: 660px; }
+      .brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+      .app-preview-icon {
+        width: 64px; height: 64px; flex: none;
+        border-radius: 14px; border: 1px solid var(--line);
+        box-shadow: var(--shadow); object-fit: cover; background: #fff;
+      }
+      .intro h1 { font-size: clamp(1.55rem, 4.3vw, 2.4rem); line-height: 1.12; margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+      .intro p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+      .theme-btn {
+        appearance: none; cursor: pointer; font-family: inherit; flex: none;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 8px 14px; min-height: 44px;
+        font-size: .85rem; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 7px;
+        transition: border-color .15s ease;
+      }
+      .theme-btn:hover { border-color: var(--accent); }
+
+      /* ---------- Tabs ---------- */
+      .tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        margin: 24px 0 20px;
+      }
+      .tab {
+        appearance: none; cursor: pointer; text-align: left;
+        border: 2px solid var(--line); background: var(--surface);
+        border-radius: 14px; padding: 14px 16px; min-height: 64px;
+        color: var(--ink); font-family: inherit;
+        display: flex; flex-direction: column; gap: 2px;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .tab .tab-name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+      .tab .tab-sub { font-size: .82rem; color: var(--ink-soft); }
+      .tab .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+      .tab[data-game="mega"] .dot { background: var(--mega); }
+      .tab[data-game="dupla"] .dot { background: var(--dupla); }
+      .tab[data-game="loto"] .dot { background: var(--loto); }
+      .tab[aria-selected="true"] { border-color: var(--tab-color); background: var(--surface); box-shadow: var(--shadow); }
+      .tab[data-game="mega"] { --tab-color: var(--mega); }
+      .tab[data-game="dupla"] { --tab-color: var(--dupla); }
+      .tab[data-game="loto"] { --tab-color: var(--loto); }
+
+      .tab:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+        outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px;
+      }
+      .tab:focus-visible { border-radius: 14px; }
+      button.btn-generate:focus-visible, button.btn-ghost:focus-visible, .seg button:focus-visible, .theme-btn:focus-visible, .h-copy:focus-visible {
+        border-radius: 999px;
+      }
+
+      /* ---------- Panel ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+      }
+      .panel[hidden] { display: none; }
+      body[data-active="mega"] { --accent: var(--mega); --accent-dark: var(--mega-dark); }
+      body[data-active="dupla"] { --accent: var(--dupla); --accent-dark: var(--dupla-dark); }
+      body[data-active="loto"] { --accent: var(--loto); --accent-dark: var(--loto-dark); }
+
+      .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 4px; }
+      .panel-head h2 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+      .panel-head .range { color: var(--ink-soft); font-size: .95rem; }
+      .panel-note { color: var(--ink-soft); margin: 0 0 20px; font-size: .95rem; max-width: 62ch; }
+
+      .controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin-bottom: 20px; }
+      .field label, .field .field-label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 7px; }
+
+      .seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 4px; gap: 4px; }
+      .seg button {
+        appearance: none; border: 0; cursor: pointer; font-family: inherit;
+        background: transparent; color: var(--ink-soft); font-weight: 700; font-size: .92rem;
+        padding: 8px 16px; border-radius: 999px; min-height: 44px;
+        transition: background .15s ease, color .15s ease;
+      }
+      .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+      .btn-generate {
+        appearance: none; border: 0; cursor: pointer; font-family: "Sora", sans-serif;
+        background: var(--accent); color: #fff; font-weight: 700; font-size: 1.05rem;
+        padding: 12px 28px; border-radius: 999px; min-height: 52px;
+        display: inline-flex; align-items: center; gap: 10px;
+        transition: background .15s ease, transform .1s ease;
+      }
+      .btn-generate:hover { background: var(--accent-dark); }
+      .btn-generate:active { transform: scale(.97); }
+      .btn-generate svg { flex: none; }
+
+      .btn-ghost {
+        appearance: none; cursor: pointer; font-family: inherit;
+        background: transparent; color: var(--ink); border: 1.5px solid var(--line);
+        font-weight: 600; font-size: .92rem; padding: 9px 18px; border-radius: 999px; min-height: 44px;
+        display: inline-flex; align-items: center; gap: 7px;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .btn-ghost:hover { border-color: var(--accent); }
+      .btn-ghost[hidden] { display: none; }
+
+      .warn-msg {
+        margin: -6px 0 16px; padding: 10px 14px; border-radius: 12px;
+        background: rgba(217, 119, 6, .12); border: 1px solid rgba(217, 119, 6, .4);
+        color: var(--ink); font-size: .9rem; font-weight: 600;
+      }
+      .warn-msg[hidden] { display: none; }
+
+      /* ---------- Result ---------- */
+      .result-zone { border-top: 1px dashed var(--line); padding-top: 22px; }
+      .result-empty { color: var(--ink-soft); font-size: .98rem; padding: 14px 0 6px; }
+      .balls { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 18px; }
+      .ball {
+        width: 54px; height: 54px; border-radius: 50%; flex: none;
+        display: grid; place-items: center;
+        background: var(--accent); color: #fff;
+        font-weight: 700; font-size: 1.2rem;
+        box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.15);
+      }
+      .ball.is-fixed { box-shadow: inset 0 0 0 3px var(--fix), inset 0 -5px 0 rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.15); }
+      .ball.pop { animation: pop .45s cubic-bezier(.2, 1.6, .4, 1) both; animation-delay: calc(var(--i) * 60ms); }
+      @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .ball.pop { animation: none; }
+        .btn-generate:active { transform: none; }
+      }
+      .ball.small { width: 34px; height: 34px; font-size: .85rem; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+
+      .batch-list { display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; }
+      .batch-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+        background: var(--surface-2); border-radius: 14px; padding: 10px 14px;
+      }
+      .batch-label { font-size: .8rem; font-weight: 700; color: var(--ink-soft); min-width: 56px; }
+      .batch-row .balls { margin: 0; gap: 6px; }
+
+      .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+      .stat {
+        background: var(--surface-2); border-radius: 12px; padding: 9px 14px;
+        font-size: .88rem; color: var(--ink-soft);
+      }
+      .stat .stat-num { font-weight: 700; color: var(--ink); font-size: 1rem; }
+
+      .result-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+      /* ---------- Volante ---------- */
+      .volante { margin-top: 26px; border-top: 1px dashed var(--line); padding-top: 20px; }
+      .volante-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 8px; }
+      .volante h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+      .volante p { margin: 0 0 14px; color: var(--ink-soft); font-size: .9rem; max-width: 60ch; }
+      .grid-nums { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; max-width: 560px; }
+      .grid-nums button {
+        appearance: none; cursor: pointer; font-family: inherit;
+        aspect-ratio: 1; min-height: 44px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink-soft); font-weight: 600; font-size: .92rem;
+        display: grid; place-items: center; padding: 0;
+        transition: background .12s ease, color .12s ease, border-color .12s ease;
+      }
+      .grid-nums button:hover { border-color: var(--accent); }
+      .grid-nums button.picked { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .grid-nums button.fixed {
+        background: var(--fix); border-color: var(--fix); color: var(--fix-ink); font-weight: 800;
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--fix);
+      }
+      .grid-nums button.excluded { background: transparent; color: var(--ink-soft); border-color: var(--line); text-decoration: line-through; opacity: .42; }
+      .volante-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+      .excl-count { font-size: .9rem; color: var(--ink-soft); }
+
+      /* ---------- History ---------- */
+      .history { margin-top: 26px; border-top: 1px dashed var(--line); padding-top: 20px; }
+      .history-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+      .history-head h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+      .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+      .history-item {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+        background: var(--surface-2); border-radius: 14px; padding: 10px 14px;
+      }
+      .history-item .balls { margin: 0; gap: 6px; }
+      .history-item .h-meta { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .h-badge {
+        font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+        padding: 3px 9px; border-radius: 999px;
+        background: var(--fix); color: var(--fix-ink); white-space: nowrap;
+      }
+      .seg-edition button[data-edition="virada"][aria-pressed="true"] {
+        background: var(--fix); color: var(--fix-ink);
+      }
+      .cotas-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .cotas-grid {
+        display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; max-width: 420px;
+      }
+      .cotas-grid button {
+        appearance: none; cursor: pointer; font-family: inherit;
+        aspect-ratio: 1; min-height: 36px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink-soft); font-weight: 700; font-size: .82rem;
+        display: grid; place-items: center; padding: 0;
+        transition: background .12s ease, color .12s ease, border-color .12s ease;
+      }
+      .cotas-grid button:hover { border-color: var(--accent); }
+      .cotas-grid button[aria-pressed="true"] {
+        background: var(--accent); border-color: var(--accent); color: #fff;
+      }
+      .guidelines-box {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 14px; padding: 14px 16px; margin: -4px 0 18px;
+      }
+      .guidelines-box h4 {
+        margin: 0 0 6px; font-family: "Sora", sans-serif; font-size: .92rem; font-weight: 700;
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .guidelines-box p { margin: 0 0 8px; font-size: .88rem; color: var(--ink-soft); max-width: 68ch; }
+      .guidelines-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .gtag {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 4px 10px; font-size: .8rem; font-weight: 600; color: var(--ink);
+      }
+      .bolao-alert {
+        margin: 10px 0 0; font-size: .84rem; font-weight: 600;
+        color: #b45309;
+      }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bolao-alert { color: #fbbf24; } }
+      :root[data-theme="dark"] .bolao-alert { color: #fbbf24; }
+      .rules-details { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+      .rules-details summary {
+        cursor: pointer; font-weight: 600; font-size: .86rem; color: var(--ink);
+        min-height: 38px; display: inline-flex; align-items: center;
+      }
+      .rules-list { margin: 8px 0 4px; padding-left: 18px; font-size: .85rem; color: var(--ink-soft); }
+      .rules-list li { margin-bottom: 5px; }
+      .rules-list strong { color: var(--ink); }
+      .rules-link { font-size: .82rem; margin: 6px 0 0; }
+      .rules-link a { color: var(--accent-dark); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rules-link a { color: var(--accent); } }
+      :root[data-theme="dark"] .rules-link a { color: var(--accent); }
+      .h-badge-bolao {
+        font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+        padding: 3px 9px; border-radius: 999px;
+        background: var(--accent); color: #fff; white-space: nowrap;
+      }
+      .history-item time { font-size: .82rem; color: var(--ink-soft); white-space: nowrap; }
+      .h-copy {
+        appearance: none; cursor: pointer; font-family: inherit;
+        background: transparent; border: 1.5px solid var(--line); color: var(--ink);
+        font-size: .84rem; font-weight: 600; border-radius: 999px; padding: 8px 15px; min-height: 44px;
+      }
+      .h-copy:hover { border-color: var(--accent); }
+      .history-empty { color: var(--ink-soft); font-size: .92rem; margin: 0; }
+
+      /* ---------- Frequency ---------- */
+      .mode-hint { color: var(--ink-soft); font-size: .9rem; margin: -6px 0 18px; max-width: 62ch; }
+      .freq { margin-top: 26px; border-top: 1px dashed var(--line); padding-top: 20px; }
+      .freq h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+      .freq p { margin: 0 0 6px; color: var(--ink-soft); font-size: .9rem; max-width: 62ch; }
+      .frow-label { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 14px 0 7px; }
+      .fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .fchip { background: var(--surface-2); border-radius: 999px; padding: 5px 12px; font-size: .88rem; color: var(--ink-soft); white-space: nowrap; }
+      .fchip strong { color: var(--ink); font-family: "Sora", sans-serif; }
+      .fchip.hot { background: var(--accent); color: #fff; }
+      .fchip.hot strong { color: #fff; }
+      .freq details { margin-top: 16px; }
+      .freq summary { cursor: pointer; font-weight: 600; font-size: .94rem; min-height: 44px; display: inline-flex; align-items: center; padding: 4px 2px; }
+      .fgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 12px; max-width: 560px; }
+      .fcell { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 2px; text-align: center; }
+      .fcell b { display: block; font-family: "Sora", sans-serif; font-size: .92rem; font-weight: 700; }
+      .fcell i { font-style: normal; font-size: .72rem; color: var(--ink-soft); }
+      .fcell.hot { border-color: var(--accent); background: var(--surface-2); }
+      .fcell.cold { opacity: .55; }
+      .freq .fsrc { margin-top: 14px; font-size: .8rem; }
+      .freq a { color: var(--accent-dark); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .freq a { color: var(--accent); } }
+      :root[data-theme="dark"] .freq a { color: var(--accent); }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+        transform: translateX(-50%) translateY(16px);
+        background: var(--ink); color: var(--bg);
+        padding: 10px 20px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+        box-shadow: var(--shadow); pointer-events: none; opacity: 0; z-index: 100;
+        transition: opacity .2s ease, transform .2s ease;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      footer { margin-top: 30px; color: var(--ink-soft); font-size: .85rem; max-width: 62ch; }
+      .signature { margin-top: 22px; font-family: "Sora", sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .04em; color: var(--ink); }
+
+      @media (max-width: 640px) {
+        .wrap { padding: calc(18px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+        .topbar { flex-direction: column; gap: 12px; }
+        .app-preview-icon { width: 52px; height: 52px; border-radius: 12px; }
+        .panel { padding: 18px 14px; border-radius: 16px; }
+        .tabs { gap: 8px; }
+        .tab { padding: 10px 10px; min-height: 58px; }
+        .tab .tab-name { font-size: .92rem; gap: 6px; }
+        .tab .tab-sub { font-size: .74rem; line-height: 1.25; }
+        .ball { width: 47px; height: 47px; font-size: 1.05rem; }
+        .grid-nums { grid-template-columns: repeat(6, 1fr); max-width: none; }
+        .cotas-grid { grid-template-columns: repeat(6, 1fr); max-width: none; }
+        .cotas-grid button { min-height: 40px; }
+        .fgrid { grid-template-columns: repeat(5, 1fr); max-width: none; }
+        .btn-generate { width: 100%; justify-content: center; }
+        .controls { flex-direction: column; align-items: stretch; }
+        .seg { display: flex; }
+        .seg button { flex: 1; padding: 8px 10px; font-size: .88rem; }
+        .history-item .h-meta { margin-left: 0; }
+      }
+
+      @media (max-width: 390px) {
+        .tabs { gap: 6px; }
+        .tab { padding: 9px 8px; }
+        .tab .tab-name { font-size: .84rem; }
+        .tab .dot { width: 9px; height: 9px; }
+      }
+    </style>
+  </head>
+  <body data-active="mega">
+    <div class="wrap">
+      <div class="topbar">
+        <header class="intro">
+          <div class="brand-row">
+            <img src="icons/icon.svg" alt="Miniatura dos três volantes: Mega-Sena, Dupla Sena e Lotofácil" class="app-preview-icon" width="64" height="64" />
+            <h1>Três geradores, um para cada loteria</h1>
+          </div>
+          <p>Escolha o jogo, defina quantos números quer no bilhete e gere uma combinação — puramente aleatória ou ponderada pela frequência real de cada dezena nos últimos 10 anos de sorteios, calculada concurso a concurso. Sem repetições e já em ordem crescente, pronta para conferir no volante.</p>
+        </header>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Alternar tema de cores">Tema: Auto</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Escolher a loteria">
+        <button class="tab" role="tab" id="tab-mega" data-game="mega" aria-selected="true" aria-controls="panel-mega">
+          <span class="tab-name"><span class="dot"></span>Mega-Sena</span>
+          <span class="tab-sub">6 ou 12 números · 1 a 60</span>
+        </button>
+        <button class="tab" role="tab" id="tab-dupla" data-game="dupla" aria-selected="false" aria-controls="panel-dupla" tabindex="-1">
+          <span class="tab-name"><span class="dot"></span>Dupla Sena</span>
+          <span class="tab-sub">6 ou 12 números · 1 a 50</span>
+        </button>
+        <button class="tab" role="tab" id="tab-loto" data-game="loto" aria-selected="false" aria-controls="panel-loto" tabindex="-1">
+          <span class="tab-name"><span class="dot"></span>Lotofácil</span>
+          <span class="tab-sub">15 ou 18 números · 1 a 25</span>
+        </button>
+      </div>
+
+      <main id="panels"></main>
+
+      <footer>
+        <p>Os números são sorteados pelo seu navegador usando entropia criptográfica (<code>crypto.getRandomValues</code>): toda combinação tem exatamente a mesma chance de sair, e nenhum gerador — nem mesmo o modo por frequência — aumenta a probabilidade de acerto, porque cada sorteio da Caixa é independente dos anteriores. Jogue com responsabilidade — loteria é entretenimento, não investimento.</p>
+        <p>As frequências exibidas foram calculadas em 07/12/2026 sobre os resultados oficiais da Caixa de 01/12/2016 a 06/12/2026 — Mega-Sena: 1.214 concursos (1882 a 3095); Dupla Sena: 1.465 concursos (1576 a 3040), somando os dois sorteios de cada um; Lotofácil: 2.405 concursos (1443 a 3847) — a partir dos históricos completos compilados pelo projeto Loterias/Superfácil (Mega-Sena e Lotofácil) e pelo ValorFinal (Dupla Sena), ambos a partir dos dados da Caixa Econômica Federal.</p>
+        <p class="signature">CRIADO por Emerson S Ferreira</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* Frequências exatas de cada dezena nos últimos 10 anos (01/12/2016 a 06/12/2026),
+         calculadas em 07/12/2026 sobre os históricos completos da Caixa:
+         Mega-Sena e Lotofácil — compilação Loterias/Superfácil (loteria.superfacil.site);
+         Dupla Sena — compilação ValorFinal, somando os dois sorteios de cada concurso.
+         freq[i] = quantas vezes a dezena (i+1) saiu no período. */
+      var GAMES = {
+        mega: {
+          name: "Mega-Sena",
+          color: "#1d9e6c",
+          colorDark: "#2fbf85",
+          max: 60,
+          options: [6, 12],
+          basePrice: 6.00,
+          note: "A aposta simples tem 6 números. Com 12 dezenas, o mesmo bilhete cobre todas as combinações de 6 dentro do seu jogo — são 924 combinações em um único volante.",
+          editions: [
+            {
+              id: "regular",
+              label: "Mega-Sena",
+              note: "A aposta simples tem 6 números. Com 12 dezenas, o mesmo bilhete cobre todas as combinações de 6 dentro do seu jogo — são 924 combinações em um único volante."
+            },
+            {
+              id: "virada",
+              label: "Mega da Virada",
+              note: "Concurso especial de fim de ano (concurso 3100) com o mesmo volante de 1 a 60 (6 ou 12 números). Não acumula: se ninguém acertar 6 dezenas, vai para a Quina ou Quadra."
+            }
+          ],
+          freq: [114, 113, 106, 120, 116, 129, 107, 115, 133, 162, 147, 97, 114, 135, 108, 128, 129, 108, 125, 122, 101, 122, 122, 107, 136, 94, 140, 122, 111, 132, 98, 131, 126, 133, 146, 126, 143, 147, 130, 120, 113, 121, 134, 134, 118, 144, 106, 117, 116, 103, 97, 113, 134, 114, 103, 129, 122, 119, 112, 120],
+          freqBase: "1.214 concursos (nº 1882, de 03/12/2016, ao nº 3095, de 06/12/2026)",
+          freqSrc: "Loterias/Superfácil",
+          freqSrcUrl: "https://loteria.superfacil.site/dados-abertos/",
+          rules: {
+            normal: {
+              dezenas: "6 a 20 dezenas (01 a 60)",
+              jogos: "Faixas: Sena, Quina e Quadra",
+              recibo: "Aposta simples: R$ 6,00",
+              resumo: "Na Mega-Sena e na Mega da Virada, você marca de 6 a 20 números de 01 a 60 (aposta simples de 6 dezenas a R$ 6,00; 12 dezenas a R$ 5.544,00).",
+              viradaResumo: "Na Mega da Virada (concurso 3100), a base é a mesma da Mega-Sena (6 a 20 dezenas, simples R$ 6,00), mas o prêmio não acumula: 90% vai para a Sena e 10% divididos entre Quina e Quadra.",
+              detalhes: [
+                "<strong>Não acumula (Mega da Virada):</strong> se não houver acertadores da Sena (6), o prêmio passa para a Quina (5) e, se necessário, para a Quadra (4).",
+                "<strong>Distribuição da Mega da Virada:</strong> 90% do total destinado a prêmios vai para a Sena e 10% são divididos igualmente entre Quina e Quadra.",
+                "<strong>Datas e horários (concurso 3100):</strong> apostas digitais até as 9h de 1º de janeiro de 2027; sorteio em 1º de janeiro de 2027, às 11h (horário de Brasília).",
+                "<strong>Recursos extras:</strong> Surpresinha (escolha aleatória pelo sistema) e Teimosinha (repete a aposta por concursos consecutivos)."
+              ]
+            },
+            bolao: {
+              cotasMin: 1, cotasMax: 30,
+              minBolao: 18, minCota: 7,
+              dezenas: "Mesma quantidade de dezenas no recibo",
+              jogos: "Até 10 apostas por recibo",
+              recibo: "Recibo individual por cota",
+              resumo: "No Bolão da Mega-Sena (e Mega da Virada), selecione no volante de 1 a 30 pessoas participantes e até 10 apostas por recibo (todas com a mesma quantidade de dezenas). Pela regra oficial da Caixa, o bolão aceita de 2 a 100 cotas, com valor mínimo de R$ 18,00 e cota mínima de R$ 7,00.",
+              detalhes: [
+                "<strong>Valores mínimos:</strong> o bolão tem valor mínimo de R$ 18,00 e cada cota deve custar no mínimo R$ 7,00.",
+                "<strong>Tarifa de serviço:</strong> casas lotéricas podem cobrar tarifa de até 35% sobre o valor da cota.",
+                "<strong>Recibo individual:</strong> cada participante recebe seu próprio comprovante oficial para conferir e sacar sua parte.",
+                "<strong>Mega da Virada (concurso 3100):</strong> não acumula (Sena → Quina → Quadra), apostas digitais até as 9h de 01/01/2027 e sorteio às 11h de 01/01/2027 (Brasília)."
+              ]
+            }
+          }
+        },
+        dupla: {
+          name: "Dupla Sena",
+          color: "#b03a7d",
+          colorDark: "#d45b9c",
+          max: 50,
+          options: [6, 12],
+          basePrice: 3.00,
+          note: "Na Dupla Sena, o mesmo bilhete participa de dois sorteios no mesmo concurso. Com 12 dezenas, são 924 combinações de 6 jogando nos dois sorteios.",
+          freq: [317, 355, 356, 325, 368, 366, 342, 361, 367, 393, 354, 340, 352, 362, 344, 344, 332, 376, 335, 355, 360, 380, 354, 326, 362, 342, 329, 342, 312, 401, 375, 342, 355, 356, 356, 386, 334, 353, 364, 326, 387, 319, 336, 372, 322, 373, 316, 345, 349, 362],
+          freqBase: "1.465 concursos (nº 1576, de 01/12/2016, ao nº 3040, de 04/12/2026) — 2.930 sorteios, somando os dois de cada concurso",
+          freqSrc: "ValorFinal — dados abertos",
+          freqSrcUrl: "https://valorfinal.com.br/dados/loteria-duplasena",
+          rules: {
+            normal: {
+              dezenas: "6 a 15 dezenas (01 a 50)",
+              jogos: "2 sorteios por concurso (seg, qua, sex · 21h)",
+              recibo: "Resgate: até 90 dias corridos",
+              resumo: "Na Dupla Sena, você escolhe de 6 a 15 números entre 01 e 50 (R$ 3,00 com 6 números até R$ 15.015,00 com 15) e concorre a dois sorteios independentes às segundas, quartas e sextas, a partir das 21h.",
+              detalhes: [
+                "<strong>Duas chances por bilhete:</strong> cada concurso realiza o 1º e o 2º sorteio (6 números cada), premiando 3, 4, 5 ou 6 acertos em qualquer um deles.",
+                "<strong>Acumulação:</strong> sem ganhadores na faixa de 6 acertos do 1º sorteio, o prêmio principal acumula para o concurso seguinte.",
+                "<strong>Onde jogar e modalidades:</strong> lotéricas ou canais digitais CAIXA (18+ e CPF), com Surpresinha, Teimosinha e Bolão CAIXA.",
+                "<strong>Prazo de resgate:</strong> até 90 dias corridos após o sorteio (após esse prazo, os valores vão para o FIES)."
+              ],
+              officialUrl: "https://loterias.caixa.gov.br/Paginas/dupla-sena.aspx",
+              officialLabel: "Portal Loterias CAIXA — Dupla Sena"
+            }
+          }
+        },
+        loto: {
+          name: "Lotofácil",
+          color: "#7d3fb5",
+          colorDark: "#a76fe0",
+          max: 25,
+          options: [15, 18],
+          basePrice: 3.50,
+          note: "A aposta simples tem 15 números dos 25 do volante. Com 18 dezenas, o bilhete cobre 816 combinações de 15 dentro do seu jogo.",
+          freq: [1457, 1419, 1453, 1450, 1466, 1398, 1434, 1422, 1433, 1510, 1467, 1447, 1450, 1455, 1437, 1370, 1401, 1427, 1428, 1531, 1426, 1429, 1393, 1460, 1512],
+          freqBase: "2.405 concursos (nº 1443, de 02/12/2016, ao nº 3847, de 06/12/2026)",
+          freqSrc: "Loterias/Superfácil",
+          freqSrcUrl: "https://loteria.superfacil.site/dados-abertos/",
+          rules: {
+            normal: {
+              dezenas: "15 a 20 dezenas (01 a 25)",
+              jogos: "Sorteios seg a sáb · 20h (Brasília)",
+              recibo: "Resgate: até 90 dias",
+              resumo: "Na Lotofácil, você marca de 15 a 20 números entre 01 e 25 (aposta mínima de 15 a R$ 3,50) e ganha acertando 11, 12, 13, 14 ou 15 dezenas. Os sorteios ocorrem de segunda a sábado, às 20h.",
+              detalhes: [
+                "<strong>Tabela oficial de preços:</strong> 15 números (R$ 3,50) · 16 (R$ 56,00) · 17 (R$ 476,00) · 18 (R$ 2.856,00) · 19 (R$ 13.566,00) · 20 (R$ 54.264,00).",
+                "<strong>Premiação (43,79% da arrecadação):</strong> faixas fixas de R$ 7,00 (11 acertos), R$ 14,00 (12) e R$ 35,00 (13); o restante é rateado entre 14 e 15 acertos (com reserva para finais 0 e Lotofácil da Independência em setembro).",
+                "<strong>Acumulação e modalidades:</strong> sem ganhador, acumula para a faixa de 15 acertos do próximo concurso. Aceita Surpresinha, Teimosinha e Bolão Caixa.",
+                "<strong>Resgate (até 90 dias, depois FIES):</strong> lotéricas ou agências Caixa; prêmios líquidos acima de R$ 1.332,78 só em agência Caixa, e valores a partir de R$ 10.000,00 são liberados após 2 dias da apresentação."
+              ],
+              officialUrl: "https://loterias.caixa.gov.br/Paginas/LOTOFACIL.aspx",
+              officialLabel: "Portal Loterias CAIXA — Lotofácil"
+            }
+          }
+        }
+      };
+
+      var STORAGE_KEY = "loteria_gerador_v2";
+      var state = {};
+      var activeGame = "mega";
+      var themePref = "auto";
+      var toastTimer = null;
+
+      function defaultGameState(key) {
+        return {
+          count: GAMES[key].options[0],
+          edition: key === "mega" ? "regular" : null,
+          playType: "normal",
+          cotas: 5,
+          mode: "random",
+          batch: 1,
+          tapMode: "exclude",
+          excluded: {},
+          fixed: {},
+          current: null,
+          currentBatch: null,
+          history: []
+        };
+      }
+
+      Object.keys(GAMES).forEach(function (key) {
+        state[key] = defaultGameState(key);
+      });
+
+      function loadStorage() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed.activeGame && GAMES[parsed.activeGame]) activeGame = parsed.activeGame;
+          if (parsed.themePref === "light" || parsed.themePref === "dark" || parsed.themePref === "auto") {
+            themePref = parsed.themePref;
+          }
+          if (parsed.games) {
+            Object.keys(GAMES).forEach(function (key) {
+              var saved = parsed.games[key];
+              if (!saved) return;
+              var g = GAMES[key];
+              var s = state[key];
+              if (g.options.indexOf(saved.count) !== -1) s.count = saved.count;
+              if (key === "mega" && (saved.edition === "regular" || saved.edition === "virada")) s.edition = saved.edition;
+              if (g.rules.bolao) {
+                if (saved.playType === "normal" || saved.playType === "bolao") s.playType = saved.playType;
+                if (typeof saved.cotas === "number" && saved.cotas >= g.rules.bolao.cotasMin && saved.cotas <= g.rules.bolao.cotasMax) {
+                  s.cotas = Math.round(saved.cotas);
+                }
+              } else {
+                s.playType = "normal";
+              }
+              if (saved.mode === "random" || saved.mode === "smart") s.mode = saved.mode;
+              if (saved.batch === 1 || saved.batch === 3 || saved.batch === 5 || (g.rules.bolao && saved.batch === 10)) s.batch = saved.batch;
+              if (s.playType === "normal" && s.batch === 10) s.batch = 5;
+              if (saved.tapMode === "exclude" || saved.tapMode === "fix") s.tapMode = saved.tapMode;
+              if (saved.excluded && typeof saved.excluded === "object") s.excluded = saved.excluded;
+              if (saved.fixed && typeof saved.fixed === "object") s.fixed = saved.fixed;
+              if (Array.isArray(saved.current)) s.current = saved.current;
+              if (Array.isArray(saved.currentBatch)) s.currentBatch = saved.currentBatch;
+              if (Array.isArray(saved.history)) s.history = saved.history.slice(0, 20);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            activeGame: activeGame,
+            themePref: themePref,
+            games: state
+          }));
+        } catch (e) {}
+      }
+
+      loadStorage();
+
+      /* ---------- Theme & Meta ---------- */
+      var themeToggleBtn = document.getElementById("theme-toggle");
+      var themeColorMeta = document.getElementById("theme-color-meta");
+
+      function isDarkActive() {
+        if (themePref === "dark") return true;
+        if (themePref === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function applyTheme() {
+        if (themePref === "auto") {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtn.textContent = "Tema: Auto";
+        } else if (themePref === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtn.textContent = "Tema: Escuro";
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+          themeToggleBtn.textContent = "Tema: Claro";
+        }
+        var g = GAMES[activeGame];
+        themeColorMeta.setAttribute("content", isDarkActive() ? g.colorDark : g.color);
+      }
+
+      themeToggleBtn.addEventListener("click", function () {
+        themePref = themePref === "auto" ? "dark" : (themePref === "dark" ? "light" : "auto");
+        applyTheme();
+        saveStorage();
+      });
+
+      /* ---------- Crypto RNG ---------- */
+      function secureRandomInt(maxExclusive) {
+        if (maxExclusive <= 1) return 0;
+        if (window.crypto && window.crypto.getRandomValues) {
+          var range = 0x100000000;
+          var limit = range - (range % maxExclusive);
+          var buf = new Uint32Array(1);
+          var x;
+          do {
+            window.crypto.getRandomValues(buf);
+            x = buf[0];
+          } while (x >= limit);
+          return x % maxExclusive;
+        }
+        return Math.floor(Math.random() * maxExclusive);
+      }
+
+      function secureRandomFloat() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          var buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] / 0x100000000;
+        }
+        return Math.random();
+      }
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+      function combos(n, k) {
+        var r = 1, i;
+        k = Math.min(k, n - k);
+        for (i = 0; i < k; i++) { r = r * (n - i) / (i + 1); }
+        return Math.round(r);
+      }
+
+      function betPrice(key, count) {
+        var g = GAMES[key];
+        return combos(count, g.options[0]) * g.basePrice;
+      }
+
+      function formatBRL(val) {
+        return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        toast.textContent = "";
+        toast.classList.remove("show");
+        void toast.offsetWidth;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+          toast.textContent = "";
+        }, 2200);
+      }
+
+      function copyText(text, label) {
+        var msg = label || "Copiado!";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(msg); }, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.readOnly = true;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, 999999);
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast(msg);
+        }
+      }
+
+      function shareText(title, text) {
+        if (navigator.share) {
+          navigator.share({ title: title, text: text }).catch(function () {});
+        }
+      }
+
+      function generateOne(key) {
+        var g = GAMES[key], s = state[key];
+        var fixedNums = [];
+        var pool = [];
+        for (var n = 1; n <= g.max; n++) {
+          if (s.fixed[n] && !s.excluded[n]) {
+            fixedNums.push(n);
+          } else if (!s.excluded[n]) {
+            pool.push(n);
+          }
+        }
+        var picks = fixedNums.slice(0, s.count);
+        var need = s.count - picks.length;
+
+        if (need > 0) {
+          if (s.mode === "smart") {
+            var avail = pool.slice();
+            while (picks.length < s.count && avail.length > 0) {
+              var total = 0, i;
+              for (i = 0; i < avail.length; i++) total += g.freq[avail[i] - 1];
+              var r = secureRandomFloat() * total, acc = 0, idx = avail.length - 1;
+              for (i = 0; i < avail.length; i++) {
+                acc += g.freq[avail[i] - 1];
+                if (r < acc) { idx = i; break; }
+              }
+              picks.push(avail.splice(idx, 1)[0]);
+            }
+          } else {
+            for (var i = pool.length - 1; i > 0; i--) {
+              var j = secureRandomInt(i + 1);
+              var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+            }
+            picks = picks.concat(pool.slice(0, need));
+          }
+        }
+        return picks.sort(function (a, b) { return a - b; });
+      }
+
+      function statsFor(picks) {
+        var even = 0, sum = 0, i;
+        for (i = 0; i < picks.length; i++) { if (picks[i] % 2 === 0) even++; sum += picks[i]; }
+        return { even: even, odd: picks.length - even, sum: sum };
+      }
+
+      function buildPanel(key) {
+        var g = GAMES[key], s = state[key];
+        var panel = document.createElement("section");
+        panel.className = "panel";
+        panel.id = "panel-" + key;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", "tab-" + key);
+        if (key !== activeGame) panel.hidden = true;
+
+        var segBtns = g.options.map(function (opt) {
+          return '<button type="button" data-count="' + opt + '" aria-pressed="' + (s.count === opt ? "true" : "false") + '">' + opt + ' números · ' + formatBRL(betPrice(key, opt)) + '</button>';
+        }).join("");
+
+        var hasBolao = !!g.rules.bolao;
+        var batchOptions = hasBolao ? [1, 3, 5, 10] : [1, 3, 5];
+        var batchBtns = batchOptions.map(function (b) {
+          var lbl = b === 1 ? "1 jogo" : b + " jogos";
+          var hid = (b === 10 && s.playType !== "bolao") ? " hidden" : "";
+          return '<button type="button" data-batch="' + b + '" aria-pressed="' + (s.batch === b ? "true" : "false") + '"' + hid + '>' + lbl + '</button>';
+        }).join("");
+
+        var playTypeHtml = "";
+        var cotasHtml = "";
+        if (hasBolao) {
+          var cotaBtns = "";
+          for (var c = g.rules.bolao.cotasMin; c <= g.rules.bolao.cotasMax; c++) {
+            cotaBtns += '<button type="button" data-cota="' + c + '" aria-pressed="' + (s.cotas === c ? "true" : "false") + '" aria-label="' + c + (c === 1 ? ' pessoa' : ' pessoas') + '">' + pad(c) + '</button>';
+          }
+          playTypeHtml =
+            '<div class="field"><span class="field-label" id="playlabel-' + key + '">Tipo de aposta</span>' +
+              '<div class="seg seg-playtype" role="group" aria-labelledby="playlabel-' + key + '">' +
+                '<button type="button" data-playtype="normal" aria-pressed="' + (s.playType === "normal" ? "true" : "false") + '">Jogo Normal</button>' +
+                '<button type="button" data-playtype="bolao" aria-pressed="' + (s.playType === "bolao" ? "true" : "false") + '">Bolão</button>' +
+              '</div></div>';
+          cotasHtml =
+            '<div class="field field-cotas"' + (s.playType === "bolao" ? '' : ' hidden') + '><span class="field-label" id="cotaslabel-' + key + '">Pessoas no bolão (' + g.rules.bolao.cotasMin + ' a ' + g.rules.bolao.cotasMax + ')</span>' +
+              '<div class="cotas-grid" role="group" aria-labelledby="cotaslabel-' + key + '">' + cotaBtns + '</div></div>';
+        }
+
+        var gridBtns = "";
+        for (var n = 1; n <= g.max; n++) {
+          gridBtns += '<button type="button" data-num="' + n + '" aria-label="Número ' + pad(n) + '">' + pad(n) + '</button>';
+        }
+
+        var ranked = g.freq.map(function (c, i) { return { n: i + 1, c: c }; })
+          .sort(function (a, b) { return b.c - a.c || a.n - b.n; });
+        var topSet = {}, botSet = {};
+        ranked.slice(0, 10).forEach(function (e) { topSet[e.n] = true; });
+        ranked.slice(-10).forEach(function (e) { botSet[e.n] = true; });
+        function chip(e) {
+          return '<span class="fchip"><strong>' + pad(e.n) + '</strong> · ' + e.c.toLocaleString("pt-BR") + '×</span>';
+        }
+        var topChips = ranked.slice(0, 10).map(function (e) {
+          return '<span class="fchip hot"><strong>' + pad(e.n) + '</strong> · ' + e.c.toLocaleString("pt-BR") + '×</span>';
+        }).join("");
+        var botChips = ranked.slice(-10).reverse().map(chip).join("");
+        var totalFreq = g.freq.reduce(function (a, b) { return a + b; }, 0);
+        var avgFreq = Math.round(totalFreq / g.max);
+        var fCells = "";
+        for (var fn = 1; fn <= g.max; fn++) {
+          var cls = topSet[fn] ? " hot" : (botSet[fn] ? " cold" : "");
+          fCells += '<span class="fcell' + cls + '"><b>' + pad(fn) + '</b><i>' + g.freq[fn - 1].toLocaleString("pt-BR") + '×</i></span>';
+        }
+
+        var canShare = !!navigator.share;
+
+        var editionHtml = "";
+        var activeTitle = g.name;
+        var activeNote = g.note;
+        if (g.editions) {
+          var activeEd = g.editions.filter(function (ed) { return ed.id === s.edition; })[0] || g.editions[0];
+          activeTitle = activeEd.label;
+          activeNote = activeEd.note;
+          var edBtns = g.editions.map(function (ed) {
+            return '<button type="button" data-edition="' + ed.id + '" aria-pressed="' + (s.edition === ed.id ? "true" : "false") + '">' + ed.label + '</button>';
+          }).join("");
+          editionHtml =
+            '<div class="field"><span class="field-label" id="edlabel-' + key + '">Concurso</span>' +
+              '<div class="seg seg-edition" role="group" aria-labelledby="edlabel-' + key + '">' + edBtns + '</div></div>';
+        }
+
+        panel.innerHTML =
+          '<div class="panel-head"><h2 class="panel-title">' + activeTitle + '</h2><span class="range">volante de 1 a ' + g.max + '</span></div>' +
+          '<p class="panel-note">' + activeNote + '</p>' +
+          '<div class="controls">' +
+            editionHtml +
+            playTypeHtml +
+            cotasHtml +
+            '<div class="field"><span class="field-label" id="label-' + key + '">Quantidade de números</span>' +
+              '<div class="seg seg-count" role="group" aria-labelledby="label-' + key + '">' + segBtns + '</div></div>' +
+            '<div class="field"><span class="field-label" id="modelabel-' + key + '">Modo de geração</span>' +
+              '<div class="seg seg-mode" role="group" aria-labelledby="modelabel-' + key + '">' +
+                '<button type="button" data-mode="random" aria-pressed="' + (s.mode === "random" ? "true" : "false") + '">Aleatório</button>' +
+                '<button type="button" data-mode="smart" aria-pressed="' + (s.mode === "smart" ? "true" : "false") + '">Frequência 10 anos</button>' +
+              '</div></div>' +
+            '<div class="field"><span class="field-label" id="batchlabel-' + key + '">' + (s.playType === "bolao" ? "Apostas do bolão" : "Bilhetes") + '</span>' +
+              '<div class="seg seg-batch" role="group" aria-labelledby="batchlabel-' + key + '">' + batchBtns + '</div></div>' +
+            '<button type="button" class="btn-generate">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>' +
+              'Gerar números</button>' +
+          '</div>' +
+          '<div class="guidelines-box" aria-live="polite"></div>' +
+          '<p class="warn-msg" hidden role="alert"></p>' +
+          '<p class="mode-hint"' + (s.mode === "smart" ? '' : ' hidden') + '>No modo <strong>Frequência 10 anos</strong>, cada dezena entra no sorteio com peso igual ao número de vezes que ela saiu nos últimos 10 anos — as combinações entregues favorecem as dezenas historicamente mais sorteadas (tabela abaixo). É um critério descritivo do passado: não muda a probabilidade real de acerto.</p>' +
+          '<div class="result-zone">' +
+            '<p class="result-empty">Nenhum jogo gerado ainda. Toque em <strong>Gerar números</strong> para sortear sua combinação.</p>' +
+            '<div class="result-body" hidden>' +
+              '<div class="balls" aria-live="polite"></div>' +
+              '<div class="batch-list" hidden></div>' +
+              '<div class="stats"></div>' +
+              '<div class="result-actions">' +
+                '<button type="button" class="btn-ghost btn-copy">Copiar números</button>' +
+                (canShare ? '<button type="button" class="btn-ghost btn-share">Compartilhar</button>' : '') +
+                '<button type="button" class="btn-ghost btn-again">Gerar outro</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="volante">' +
+            '<div class="volante-head">' +
+              '<div><h3>Volante</h3></div>' +
+              '<div class="seg seg-tap" role="group" aria-label="Ação ao tocar no número do volante">' +
+                '<button type="button" data-tap="exclude" aria-pressed="' + (s.tapMode === "exclude" ? "true" : "false") + '">Excluir</button>' +
+                '<button type="button" data-tap="fix" aria-pressed="' + (s.tapMode === "fix" ? "true" : "false") + '">Fixar</button>' +
+              '</div>' +
+            '</div>' +
+            '<p>Os números sorteados aparecem marcados. Escolha acima se tocar em um número vai <strong>excluí-lo</strong> (riscado) ou <strong>fixá-lo</strong> (borda laranja, obrigatório no jogo).</p>' +
+            '<div class="grid-nums">' + gridBtns + '</div>' +
+            '<div class="volante-actions">' +
+              '<button type="button" class="btn-ghost btn-clear-excl" hidden>Limpar exclusões</button>' +
+              '<button type="button" class="btn-ghost btn-clear-fix" hidden>Limpar fixos</button>' +
+              '<span class="excl-count" aria-live="polite"></span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="freq">' +
+            '<h3>Frequência — últimos 10 anos</h3>' +
+            '<p>Contagem exata de cada dezena nos resultados oficiais de 01/12/2016 a 06/12/2026: ' + g.freqBase + '. Se o sorteio fosse perfeitamente uniforme, cada dezena teria saído cerca de ' + avgFreq.toLocaleString("pt-BR") + ' vezes.</p>' +
+            '<p class="frow-label">Mais sorteadas</p>' +
+            '<div class="fchips">' + topChips + '</div>' +
+            '<p class="frow-label">Menos sorteadas</p>' +
+            '<div class="fchips">' + botChips + '</div>' +
+            '<details><summary>Ver a frequência de todas as dezenas</summary>' +
+              '<div class="fgrid">' + fCells + '</div>' +
+            '</details>' +
+            '<p class="fsrc">Fonte: resultados da Caixa Econômica Federal, histórico completo compilado por <a href="' + g.freqSrcUrl + '" target="_blank" rel="noopener">' + g.freqSrc + '</a> · contagem calculada em 07/12/2026.</p>' +
+          '</div>' +
+          '<div class="history">' +
+            '<div class="history-head"><h3>Jogos gerados nesta sessão</h3>' +
+            '<button type="button" class="btn-ghost btn-clear-hist" hidden>Limpar histórico</button></div>' +
+            '<p class="history-empty">Nada por aqui ainda — os jogos que você gerar aparecem nesta lista.</p>' +
+            '<ul class="history-list"></ul>' +
+          '</div>';
+
+        wirePanel(key, panel);
+        return panel;
+      }
+
+      function wirePanel(key, panel) {
+        var g = GAMES[key], s = state[key];
+        var segBtns = panel.querySelectorAll(".seg-count button");
+        var edBtns = panel.querySelectorAll(".seg-edition button");
+        var playTypeBtns = panel.querySelectorAll(".seg-playtype button");
+        var cotasField = panel.querySelector(".field-cotas");
+        var cotaPresetBtns = panel.querySelectorAll(".cotas-grid button");
+        var batchLabelEl = panel.querySelector("#batchlabel-" + key);
+        var guidelinesEl = panel.querySelector(".guidelines-box");
+        var panelTitle = panel.querySelector(".panel-title");
+        var panelNote = panel.querySelector(".panel-note");
+        var modeBtns = panel.querySelectorAll(".seg-mode button");
+        var batchBtns = panel.querySelectorAll(".seg-batch button");
+        var tapBtns = panel.querySelectorAll(".seg-tap button");
+        var modeHint = panel.querySelector(".mode-hint");
+        var warnEl = panel.querySelector(".warn-msg");
+        var ballsEl = panel.querySelector(".balls");
+        var batchListEl = panel.querySelector(".batch-list");
+        var statsEl = panel.querySelector(".stats");
+        var emptyEl = panel.querySelector(".result-empty");
+        var bodyEl = panel.querySelector(".result-body");
+        var copyBtn = panel.querySelector(".btn-copy");
+        var shareBtn = panel.querySelector(".btn-share");
+        var gridBtns = panel.querySelectorAll(".grid-nums button");
+        var exclCountEl = panel.querySelector(".excl-count");
+        var clearExclBtn = panel.querySelector(".btn-clear-excl");
+        var clearFixBtn = panel.querySelector(".btn-clear-fix");
+        var histList = panel.querySelector(".history-list");
+        var histEmpty = panel.querySelector(".history-empty");
+        var clearHistBtn = panel.querySelector(".btn-clear-hist");
+
+        function countKeys(obj) {
+          return Object.keys(obj).filter(function (k) { return !!obj[k]; }).length;
+        }
+
+        function checkConstraints(targetCount) {
+          var excl = countKeys(s.excluded);
+          var fix = countKeys(s.fixed);
+          if (g.max - excl < targetCount) {
+            return "Existem " + excl + " números excluídos e restam apenas " + (g.max - excl) + " disponíveis — são necessários pelo menos " + targetCount + ".";
+          }
+          if (fix > targetCount) {
+            return "Existem " + fix + " números fixados, mas o bilhete selecionado tem apenas " + targetCount + " números.";
+          }
+          return "";
+        }
+
+        function refreshGrid() {
+          var excl = 0, fix = 0;
+          gridBtns.forEach(function (b) {
+            var num = parseInt(b.getAttribute("data-num"), 10);
+            var isExcl = !!s.excluded[num];
+            var isFix = !isExcl && !!s.fixed[num];
+            var isPick = !isExcl && s.current && s.current.indexOf(num) !== -1;
+
+            b.classList.toggle("excluded", isExcl);
+            b.classList.toggle("fixed", isFix);
+            b.classList.toggle("picked", !isFix && !!isPick);
+
+            var statusLabel = isExcl ? "excluído" : (isFix ? "fixado" : (isPick ? "sorteado" : "disponível"));
+            b.setAttribute("aria-label", "Número " + pad(num) + ", " + statusLabel);
+            b.setAttribute("aria-pressed", (isExcl || isFix) ? "true" : "false");
+
+            if (isExcl) excl++;
+            if (isFix) fix++;
+          });
+
+          var parts = [];
+          if (fix > 0) parts.push(fix + (fix === 1 ? " fixado" : " fixados"));
+          if (excl > 0) parts.push(excl + (excl === 1 ? " excluído" : " excluídos"));
+          exclCountEl.textContent = parts.join(" · ");
+          clearExclBtn.hidden = excl === 0;
+          clearFixBtn.hidden = fix === 0;
+
+          var err = checkConstraints(s.count);
+          if (err) {
+            warnEl.textContent = err;
+            warnEl.hidden = false;
+          } else {
+            warnEl.hidden = true;
+          }
+        }
+
+        function renderResult(animate) {
+          if (!s.current || s.current.length === 0) return;
+          emptyEl.hidden = true;
+          bodyEl.hidden = false;
+
+          var batch = s.currentBatch && s.currentBatch.length > 1 ? s.currentBatch : null;
+          if (batch) {
+            ballsEl.hidden = true;
+            batchListEl.hidden = false;
+            batchListEl.innerHTML = batch.map(function (picks, bIdx) {
+              var bHtml = picks.map(function (n) {
+                var fCls = s.fixed[n] ? " is-fixed" : "";
+                return '<span class="ball small' + fCls + '">' + pad(n) + '</span>';
+              }).join("");
+              return '<div class="batch-row"><span class="batch-label">Jogo ' + (bIdx + 1) + '</span><div class="balls">' + bHtml + '</div></div>';
+            }).join("");
+            copyBtn.textContent = "Copiar " + batch.length + " jogos";
+          } else {
+            batchListEl.hidden = true;
+            ballsEl.hidden = false;
+            var animCls = animate ? " pop" : "";
+            var srText = '<span class="sr-only">Números sorteados: ' + s.current.map(pad).join(", ") + '</span>';
+            ballsEl.innerHTML = srText + s.current.map(function (n, i) {
+              var fCls = s.fixed[n] ? " is-fixed" : "";
+              return '<span class="ball' + animCls + fCls + '" style="--i:' + i + '" aria-hidden="true">' + pad(n) + '</span>';
+            }).join("");
+            copyBtn.textContent = "Copiar números";
+          }
+
+          var st = statsFor(s.current);
+          var comb = combos(s.current.length, g.options[0]);
+          var qtdJogos = batch ? batch.length : 1;
+          var unitVal = betPrice(key, s.current.length);
+          var totalVal = unitVal * qtdJogos;
+          var isBolaoNow = !!(g.rules.bolao && s.playType === "bolao");
+          var edStat = (key === "mega" && s.edition === "virada")
+            ? '<span class="stat">Concurso <span class="stat-num">Mega da Virada</span></span>'
+            : '';
+          var pLabel = s.cotas === 1 ? "1 pessoa" : s.cotas + " pessoas";
+          var valHtml = isBolaoNow
+            ? '<span class="stat">Bolão <span class="stat-num">' + pLabel + '</span></span>' +
+              '<span class="stat">Valor total do bolão <span class="stat-num">' + formatBRL(totalVal) + '</span></span>' +
+              '<span class="stat">Valor a ser pago por cada pessoa <span class="stat-num">' + formatBRL(totalVal / s.cotas) + '</span></span>'
+            : '<span class="stat">Tipo <span class="stat-num">Jogo Normal</span></span>' +
+              '<span class="stat">Valor a ser pago individual <span class="stat-num">' + formatBRL(totalVal) + '</span></span>' +
+              (qtdJogos > 1 ? '<span class="stat">Por jogo <span class="stat-num">' + formatBRL(unitVal) + '</span></span>' : '');
+          statsEl.innerHTML =
+            edStat +
+            valHtml +
+            '<span class="stat">Modo <span class="stat-num">' + (s.mode === "smart" ? "Frequência 10 anos" : "Aleatório") + '</span></span>' +
+            '<span class="stat">Pares <span class="stat-num">' + st.even + '</span> · Ímpares <span class="stat-num">' + st.odd + '</span></span>' +
+            '<span class="stat">Soma <span class="stat-num">' + st.sum + '</span></span>' +
+            '<span class="stat">Combinações de ' + g.options[0] + ' no bilhete <span class="stat-num">' + comb.toLocaleString("pt-BR") + '</span></span>';
+        }
+
+        function renderHistory() {
+          histList.innerHTML = "";
+          histEmpty.hidden = s.history.length > 0;
+          clearHistBtn.hidden = s.history.length === 0;
+          s.history.forEach(function (entry) {
+            var li = document.createElement("li");
+            li.className = "history-item";
+            var ballsHtml = entry.picks.map(function (n) {
+              return '<span class="ball small">' + pad(n) + '</span>';
+            }).join("");
+            var edBadge = entry.edition === "virada" ? '<span class="h-badge">Mega da Virada</span>' : '';
+            var bolaoBadge = entry.playType === "bolao" ? '<span class="h-badge-bolao">Bolão · ' + entry.cotas + (entry.cotas === 1 ? ' pessoa' : ' pessoas') + '</span>' : '';
+            li.innerHTML = '<div class="balls">' + ballsHtml + '</div>' +
+              '<div class="h-meta">' + edBadge + bolaoBadge + '<time>' + entry.time + '</time>' +
+              '<button type="button" class="h-copy">Copiar</button></div>';
+            li.querySelector(".h-copy").addEventListener("click", function () {
+              copyText(entry.picks.map(pad).join(" - "), "Jogo copiado!");
+            });
+            histList.appendChild(li);
+          });
+        }
+
+        function currentGameLabel() {
+          var base = (key === "mega" && s.edition === "virada") ? "Mega da Virada" : g.name;
+          if (s.playType === "bolao") return base + " (Bolão · " + s.cotas + (s.cotas === 1 ? " pessoa)" : " pessoas)");
+          return base;
+        }
+
+        function formattedCurrentText() {
+          if (s.currentBatch && s.currentBatch.length > 1) {
+            return currentGameLabel() + ":\n" + s.currentBatch.map(function (p, i) {
+              return (i + 1) + ") " + p.map(pad).join(" - ");
+            }).join("\n");
+          }
+          if (((key === "mega" && s.edition === "virada") || s.playType === "bolao") && s.current) {
+            return currentGameLabel() + ": " + s.current.map(pad).join(" - ");
+          }
+          return s.current ? s.current.map(pad).join(" - ") : "";
+        }
+
+        function renderGuidelines() {
+          var isBolao = !!g.rules.bolao && s.playType === "bolao";
+          var r = isBolao ? g.rules.bolao : g.rules.normal;
+          var unitVal = betPrice(key, s.count);
+          var totalVal = unitVal * s.batch;
+          var cotaVal = isBolao ? (totalVal / s.cotas) : 0;
+          var title = isBolao ? "Diretrizes — Bolão Caixa" : "Diretrizes — Jogo Normal (Individual)";
+          var resumoText = (!isBolao && key === "mega" && s.edition === "virada" && r.viradaResumo) ? r.viradaResumo : r.resumo;
+          var pText = s.cotas === 1 ? "1 pessoa" : s.cotas + " pessoas";
+          var priceTags = isBolao
+            ? '<span class="gtag">Valor total (' + s.batch + (s.batch === 1 ? ' jogo' : ' jogos') + '): ' + formatBRL(totalVal) + '</span>' +
+              '<span class="gtag">Valor a ser pago por cada pessoa (' + pText + '): ' + formatBRL(cotaVal) + '</span>'
+            : '<span class="gtag">Valor a ser pago individual: ' + formatBRL(totalVal) + '</span>' +
+              (s.batch > 1 ? '<span class="gtag">Por jogo (' + s.count + ' dez.): ' + formatBRL(unitVal) + '</span>' : '');
+          var tags = isBolao
+            ? priceTags +
+              '<span class="gtag">Participantes no seletor: 1 a 30 pessoas</span>' +
+              '<span class="gtag">' + r.jogos + '</span>' +
+              '<span class="gtag">' + r.dezenas + '</span>' +
+              '<span class="gtag">' + r.recibo + '</span>'
+            : priceTags +
+              '<span class="gtag">' + r.dezenas + '</span>' +
+              '<span class="gtag">' + r.jogos + '</span>' +
+              '<span class="gtag">' + r.recibo + '</span>';
+
+          var bolaoAlert = "";
+          if (isBolao && (totalVal < r.minBolao || cotaVal < r.minCota)) {
+            bolaoAlert = '<p class="bolao-alert">Atenção: pelas regras da Caixa, o valor mínimo do bolão é ' + formatBRL(r.minBolao) + ' e o mínimo por cota é ' + formatBRL(r.minCota) + ' (atual: ' + formatBRL(totalVal) + ' no total e ' + formatBRL(cotaVal) + ' por cota).</p>';
+          }
+
+          var detailsHtml = "";
+          if (r.detalhes && r.detalhes.length) {
+            var items = r.detalhes.map(function (d) { return '<li>' + d + '</li>'; }).join("");
+            var linkHtml = r.officialUrl ? '<p class="rules-link"><a href="' + r.officialUrl + '" target="_blank" rel="noopener">' + r.officialLabel + '</a></p>' : '';
+            detailsHtml = '<details class="rules-details"><summary>Ver regras completas e prazos</summary><ul class="rules-list">' + items + '</ul>' + linkHtml + '</details>';
+          }
+
+          guidelinesEl.innerHTML = '<h4>' + title + '</h4><p>' + resumoText + '</p><div class="guidelines-tags">' + tags + '</div>' + bolaoAlert + detailsHtml;
+
+          if (cotasField) cotasField.hidden = !isBolao;
+          batchLabelEl.textContent = isBolao ? "Apostas do bolão" : "Bilhetes";
+          batchBtns.forEach(function (b) {
+            var val = parseInt(b.getAttribute("data-batch"), 10);
+            if (val === 10) b.hidden = !isBolao;
+          });
+          if (!isBolao && s.batch === 10) {
+            s.batch = 5;
+            batchBtns.forEach(function (b) {
+              b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-batch"), 10) === s.batch ? "true" : "false");
+            });
+          }
+        }
+
+        function doGenerate() {
+          var err = checkConstraints(s.count);
+          if (err) {
+            warnEl.textContent = err;
+            warnEl.hidden = false;
+            showToast("Ajuste o volante antes de gerar");
+            return;
+          }
+          warnEl.hidden = true;
+
+          var now = new Date();
+          var time = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+          var generated = [];
+          for (var i = 0; i < s.batch; i++) {
+            var picks = generateOne(key);
+            generated.push(picks);
+            s.history.unshift({
+              picks: picks.slice(),
+              time: time,
+              edition: s.edition,
+              playType: s.playType,
+              cotas: s.playType === "bolao" ? s.cotas : null
+            });
+          }
+          if (s.history.length > 20) s.history.length = 20;
+
+          s.current = generated[0];
+          s.currentBatch = generated.length > 1 ? generated : null;
+
+          renderResult(true);
+          renderHistory();
+          refreshGrid();
+          saveStorage();
+        }
+
+        if (g.rules.bolao) {
+          playTypeBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              s.playType = b.getAttribute("data-playtype");
+              playTypeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+              renderGuidelines();
+              renderResult(false);
+              saveStorage();
+            });
+          });
+
+          function updateCotas(val) {
+            var minC = g.rules.bolao.cotasMin, maxC = g.rules.bolao.cotasMax;
+            var parsed = parseInt(val, 10);
+            if (isNaN(parsed)) return;
+            if (parsed < minC) parsed = minC;
+            if (parsed > maxC) parsed = maxC;
+            s.cotas = parsed;
+            cotaPresetBtns.forEach(function (x) {
+              x.setAttribute("aria-pressed", parseInt(x.getAttribute("data-cota"), 10) === parsed ? "true" : "false");
+            });
+            renderGuidelines();
+            renderResult(false);
+            saveStorage();
+          }
+
+          cotaPresetBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              updateCotas(b.getAttribute("data-cota"));
+            });
+          });
+        }
+
+        edBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var nextEd = b.getAttribute("data-edition");
+            s.edition = nextEd;
+            edBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            var edObj = g.editions.filter(function (ed) { return ed.id === nextEd; })[0];
+            if (edObj) {
+              panelTitle.textContent = edObj.label;
+              panelNote.textContent = edObj.note;
+            }
+            renderGuidelines();
+            renderResult(false);
+            saveStorage();
+          });
+        });
+
+        segBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var nextCount = parseInt(b.getAttribute("data-count"), 10);
+            s.count = nextCount;
+            segBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            renderGuidelines();
+            refreshGrid();
+            saveStorage();
+          });
+        });
+
+        modeBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            s.mode = b.getAttribute("data-mode");
+            modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            modeHint.hidden = s.mode !== "smart";
+            saveStorage();
+          });
+        });
+
+        batchBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            s.batch = parseInt(b.getAttribute("data-batch"), 10);
+            batchBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            renderGuidelines();
+            saveStorage();
+          });
+        });
+
+        tapBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            s.tapMode = b.getAttribute("data-tap");
+            tapBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            saveStorage();
+          });
+        });
+
+        panel.querySelector(".btn-generate").addEventListener("click", doGenerate);
+        panel.querySelector(".btn-again").addEventListener("click", doGenerate);
+        copyBtn.addEventListener("click", function () {
+          var text = formattedCurrentText();
+          if (text) copyText(text, s.currentBatch ? "Jogos copiados!" : "Números copiados!");
+        });
+
+        if (shareBtn) {
+          shareBtn.addEventListener("click", function () {
+            var text = formattedCurrentText();
+            if (text) shareText("Palpite " + currentGameLabel(), text);
+          });
+        }
+
+        gridBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var num = parseInt(b.getAttribute("data-num"), 10);
+            if (s.tapMode === "fix") {
+              if (s.fixed[num]) {
+                delete s.fixed[num];
+              } else {
+                var fixCount = countKeys(s.fixed);
+                if (fixCount >= s.count) {
+                  showToast("Limite de " + s.count + " números fixados atingido");
+                  return;
+                }
+                delete s.excluded[num];
+                s.fixed[num] = true;
+              }
+            } else {
+              if (s.excluded[num]) {
+                delete s.excluded[num];
+              } else {
+                var exclCount = countKeys(s.excluded);
+                if (g.max - exclCount - 1 < s.count) {
+                  showToast("Precisam sobrar pelo menos " + s.count + " números");
+                  return;
+                }
+                delete s.fixed[num];
+                s.excluded[num] = true;
+              }
+            }
+            refreshGrid();
+            saveStorage();
+          });
+        });
+
+        clearExclBtn.addEventListener("click", function () {
+          s.excluded = {};
+          refreshGrid();
+          saveStorage();
+        });
+
+        clearFixBtn.addEventListener("click", function () {
+          s.fixed = {};
+          refreshGrid();
+          saveStorage();
+        });
+
+        clearHistBtn.addEventListener("click", function () {
+          s.history = [];
+          renderHistory();
+          saveStorage();
+        });
+
+        renderGuidelines();
+        renderResult(false);
+        renderHistory();
+        refreshGrid();
+      }
+
+      var panelsRoot = document.getElementById("panels");
+      Object.keys(GAMES).forEach(function (key) { panelsRoot.appendChild(buildPanel(key)); });
+
+      /* ---------- Tabs ---------- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      function activateTab(tab, focus) {
+        var key = tab.getAttribute("data-game");
+        activeGame = key;
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById("panel-" + t.getAttribute("data-game")).hidden = !on;
+        });
+        document.body.setAttribute("data-active", key);
+        applyTheme();
+        saveStorage();
+        if (focus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () { activateTab(tab, false); });
+        tab.addEventListener("keydown", function (e) {
+          var next = null;
+          if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+          if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          if (next) { e.preventDefault(); activateTab(next, true); }
+        });
+      });
+
+      var initialTab = document.getElementById("tab-" + activeGame) || tabs[0];
+      activateTab(initialTab, false);
+
+      /* ---------- Service Worker (PWA) ---------- */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "Geradores de Loteria — Mega-Sena, Dupla Sena e Lotofácil",
+  "short_name": "Loterias",
+  "description": "Gerador de combinações para Mega-Sena, Dupla Sena e Lotofácil com modo aleatório criptográfico e por frequência histórica de 10 anos.",
+  "start_url": "./loterica.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f5f2",
+  "theme_color": "#1d9e6c",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
