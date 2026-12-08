@@ -1,12 +1,10 @@
-var CACHE_NAME = "loterias-v2";
+var CACHE_NAME = "loterias-v3";
 var ASSETS = [
   "./",
+  "./index.html",
   "./loterica.html",
   "./manifest.json",
-  "./icons/icon.svg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/icon.svg"
 ];
 
 self.addEventListener("install", function (event) {
@@ -23,7 +21,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+        keys.filter(function (key) { return key !== CACHE_NAME; }).map(function (key) { return caches.delete(key); })
       );
     }).then(function () {
       return self.clients.claim();
@@ -36,15 +34,17 @@ self.addEventListener("fetch", function (event) {
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       if (cached) return cached;
-      return fetch(event.request).then(function (resp) {
-        if (resp && resp.status === 200 && resp.type === "basic") {
-          var copy = resp.clone();
+      return fetch(event.request).then(function (response) {
+        if (response && response.status === 200 && response.type === "basic") {
+          var copy = response.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
         }
-        return resp;
+        return response;
       }).catch(function () {
         if (event.request.mode === "navigate") {
-          return caches.match("./loterica.html");
+          return caches.match("./index.html").then(function (home) {
+            return home || caches.match("./loterica.html");
+          });
         }
       });
     })
