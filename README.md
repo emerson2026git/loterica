@@ -1,118 +1,69 @@
-# loterica
-# 🎯 GERADORES DE LOTERIA
+# 🎯 Geradores de Loteria
 
-### Mega-Sena • Mega da Virada • Dupla Sena • Lotofácil
+**Monte combinações, personalize seus jogos e explore estatísticas históricas em uma experiência simples e responsiva.**
 
-**Monte suas combinações, explore estatísticas históricas e personalize seus jogos em uma única plataforma.**
+O **Geradores de Loteria** é um aplicativo web independente para ajudar você a montar combinações para Mega-Sena, Mega da Virada, Dupla Sena e Lotofácil. Escolha a modalidade, ajuste os números e gere seus jogos sem precisar criar uma conta.
 
-Um aplicativo desenvolvido para quem gosta de organizar seus jogos de loteria com praticidade, personalização e informações estatísticas.
+<p align="center">
+  <a href="https://github.com/emerson2026git/loterica">
+    <strong>⭐ Conheça o projeto no GitHub</strong>
+  </a>
+</p>
 
-🚀 **Experimente, gere suas combinações e compartilhe seus jogos!**
-
----
-
-## 📲 CONHEÇA O APLICATIVO
-
-O **Geradores de Loteria** reúne ferramentas para geração e personalização de combinações numéricas de algumas das principais loterias brasileiras.
-
-Com uma interface moderna, intuitiva e adaptada para computadores e celulares, você pode criar seus jogos em poucos segundos.
-
-### ⭐ PRINCIPAIS FUNCIONALIDADES
-
-- 🎯 **Mega-Sena:** geração de combinações e personalização das dezenas.
-- 🎆 **Mega da Virada:** modalidade especial integrada ao gerador da Mega-Sena.
-- 💰 **Dupla Sena:** geração de combinações para os dois sorteios.
-- 🍀 **Lotofácil:** criação de jogos com diferentes quantidades de dezenas.
-- 📊 **Estatísticas históricas:** frequência das dezenas nos últimos 10 anos.
-- 🧠 **Modo aleatório:** geração de combinações utilizando aleatoriedade criptográfica do navegador.
-- 📈 **Modo por frequência:** geração ponderada de acordo com a frequência histórica das dezenas.
-- 🎮 **Volante interativo:** escolha os números que deseja manter ou excluir.
-- 🔒 **Dezenas fixas:** preserve seus números favoritos nas combinações.
-- 🔄 **Múltiplos jogos:** gere 1, 3 ou 5 combinações de uma vez.
-- 📋 **Copiar jogos:** copie os resultados para utilizar onde quiser.
-- 📲 **Compartilhamento:** compartilhe suas combinações.
-- 📝 **Histórico:** consulte os jogos gerados anteriormente.
-- 🌙 **Tema personalizado:** escolha entre modo claro, escuro ou automático.
-- 💾 **Persistência local:** preferências e histórico armazenados no navegador.
+> **Aviso:** este aplicativo é uma ferramenta independente para gerar combinações. Não é um canal de apostas, não realiza pagamentos e não possui vínculo oficial com a CAIXA.
 
 ---
 
-## 🎲 COMO FUNCIONA?
+## ✨ Funcionalidades
 
-### 1. Escolha sua loteria
-Selecione Mega-Sena, Mega da Virada, Dupla Sena ou Lotofácil.
+- 🎯 **Quatro modalidades:** Mega-Sena, Mega da Virada, Dupla Sena e Lotofácil.
+- 🎲 **Geração aleatória:** utiliza a Web Crypto API do navegador (`crypto.getRandomValues`).
+- 📊 **Frequência 10 anos:** modo alternativo que pondera a seleção com base em frequências históricas.
+- 🎮 **Volante interativo:** selecione dezenas para fixar ou excluir.
+- 🔢 **Múltiplos jogos:** gere 1, 3 ou 5 combinações por operação.
+- 📈 **Estatísticas:** consulte dezenas mais e menos frequentes e a frequência individual.
+- 📋 **Copiar e compartilhar:** facilite o envio das combinações.
+- 📝 **Histórico local:** consulte jogos gerados e preferências salvas no navegador.
+- 🌙 **Tema visual:** claro, escuro ou automático.
+- 🤝 **Bolão da Mega-Sena:** controles de participantes/cotas e apostas disponíveis no modo correspondente.
 
-### 2. Personalize seu jogo
-Defina a quantidade de dezenas e escolha os números que deseja fixar ou excluir.
+## 🚀 Como utilizar
 
-### 3. Escolha o método de geração
-- Aleatório: combinações geradas por sorteio.
-- Frequência 10 anos: combinações ponderadas pelos resultados históricos.
+1. Abra o aplicativo.
+2. Escolha a modalidade desejada.
+3. Configure a quantidade de dezenas e jogos.
+4. Opcionalmente, fixe ou exclua números no volante.
+5. Selecione **Aleatório** ou **Frequência 10 anos**.
+6. Gere, confira, copie ou compartilhe suas combinações.
 
-### 4. Gere suas combinações
-Clique em **Gerar números** e visualize os resultados.
+## 📊 Como funciona a frequência histórica?
 
-### 5. Copie e compartilhe
-Utilize os recursos para copiar ou compartilhar suas combinações.
+O modo **Frequência 10 anos** considera dados históricos para ponderar a seleção das dezenas. Ele oferece uma maneira diferente de explorar os dados e personalizar a geração.
 
----
+**Frequência passada não prevê sorteios futuros.** Os concursos são independentes, e esse recurso não aumenta as probabilidades matemáticas de premiação. Todas as combinações válidas continuam sujeitas às regras e probabilidades da modalidade.
 
-## 📊 ESTATÍSTICAS E FREQUÊNCIA
+## 📱 Acesso e instalação
 
-O aplicativo apresenta informações históricas sobre a frequência das dezenas nos últimos 10 anos de sorteios.
+O projeto utiliza tecnologias web e possui configuração de Manifest e Service Worker para uma experiência PWA em ambientes compatíveis.
 
-Você pode consultar:
+- Interface responsiva para computadores e dispositivos móveis.
+- Preferências e histórico mantidos no armazenamento local do navegador.
+- O funcionamento instalável/offline depende de publicação HTTPS e da disponibilidade dos recursos necessários.
 
-- Dezenas mais sorteadas.
-- Dezenas menos sorteadas.
-- Frequência individual de cada número.
-- Quantidade de concursos considerados.
-- Histórico estatístico utilizado na geração ponderada.
+### Executar localmente
 
-Os dados históricos são apresentados como informação estatística, não como previsão de resultados futuros.
+**Baixar ZIP:** no GitHub, clique em **Code → Download ZIP**, extraia o projeto e abra `loterica.html` em um navegador atualizado.
 
----
+**Ou clonar via Git:**
 
-## 📱 EXPERIÊNCIA MULTIPLATAFORMA
+```bash
+git clone https://github.com/emerson2026git/loterica.git
+cd loterica
+```
 
-O projeto utiliza tecnologias web para oferecer uma experiência responsiva.
+Em seguida, abra `loterica.html` ou utilize um servidor HTTP local.
 
-Compatível com navegadores modernos em:
-
-- 💻 Windows
-- 🍎 macOS
-- 📱 Android
-- 📱 iOS
-
-A interface se adapta automaticamente ao tamanho da tela.
-
-O projeto também possui recursos de configuração para experiência instalável como aplicativo web (PWA), conforme o ambiente de publicação e suporte do navegador.
-
----
-
-## 🔐 PRIVACIDADE E FUNCIONAMENTO
-
-- Não é necessário criar uma conta para utilizar as funcionalidades disponíveis.
-- As preferências e os históricos são armazenados localmente no navegador.
-- A geração aleatória utiliza `crypto.getRandomValues` quando disponível.
-- O aplicativo não realiza apostas nem transações financeiras.
-- Não substitui os canais oficiais das loterias.
-
----
-
-## ⚠️ IMPORTANTE: JOGUE COM RESPONSABILIDADE
-
-O aplicativo é uma ferramenta de entretenimento e análise estatística.
-
-Nenhum método de geração, frequência histórica ou algoritmo aumenta a probabilidade matemática de acerto em sorteios independentes.
-
-As combinações geradas não representam previsões ou garantias de premiação.
-
-As apostas devem ser realizadas exclusivamente pelos canais oficiais, respeitando as regras e os limites legais.
-
----
-
-## 🛠️ TECNOLOGIAS UTILIZADAS
+## 🛠️ Tecnologias
 
 - HTML5
 - CSS3
@@ -120,56 +71,31 @@ As apostas devem ser realizadas exclusivamente pelos canais oficiais, respeitand
 - Web Crypto API
 - LocalStorage
 - Web App Manifest
+- Service Worker
 - Google Fonts
 
-Projeto desenvolvido com foco em simplicidade, desempenho, acessibilidade e experiência do usuário.
+## 🔐 Privacidade
 
----
+- Não é necessário criar uma conta para usar as funções locais.
+- Preferências e histórico são armazenados no navegador.
+- O aplicativo não realiza apostas nem transações financeiras.
 
-## 🚀 COMO UTILIZAR
+## ⚠️ Jogue com responsabilidade
 
-1. Acesse a demonstração online do projeto.
-2. Escolha a modalidade desejada.
-3. Configure suas dezenas.
-4. Gere e personalize suas combinações.
+Este software é uma ferramenta de entretenimento e apoio à montagem de combinações. Não oferece previsões, garantias de premiação ou aumento das chances de acerto. Aposte somente pelos canais oficiais e respeite os limites legais e financeiros.
 
-Para executar localmente, clone o repositório:
+## 🤝 Contribuições
 
-```bash
-git clone URL_DO_SEU_REPOSITORIO
-```
+Encontrou um erro ou tem uma ideia?
 
-Entre na pasta do projeto:
+- Abra uma **Issue** com a descrição do problema ou sugestão.
+- Envie uma **Pull Request** com melhorias.
+- Ao relatar um erro, informe navegador, dispositivo e passos para reproduzi-lo.
 
-```bash
-cd NOME_DO_REPOSITORIO
-```
+Se o projeto foi útil, deixe uma ⭐ no repositório e compartilhe!
 
-Abra o arquivo `loterica.html` no navegador ou utilize um servidor HTTP local.
+## 👨‍💻 Autor
 
----
+**Emerson S Ferreira**
 
-## 🤝 CONTRIBUA COM O PROJETO
-
-Gostou da iniciativa?
-
-- ⭐ Deixe uma estrela no repositório.
-- 🔄 Compartilhe o projeto com seus amigos.
-- 🐛 Informe problemas encontrados.
-- 💡 Sugira melhorias e novas funcionalidades.
-
-Toda contribuição é bem-vinda!
-
----
-
-## 👨‍💻 DESENVOLVIMENTO
-
-**Criado por Emerson S Ferreira**
-
-Projeto independente desenvolvido para oferecer uma ferramenta prática de geração e análise estatística de combinações de loteria.
-
-⭐ Se este projeto foi útil para você, considere deixar sua estrela no GitHub!
-
----
-
-**GERADORES DE LOTERIA — Mais organização, personalização e informação para seus jogos.**
+Projeto independente. Mega-Sena, Dupla Sena, Lotofácil e demais marcas citadas pertencem aos respectivos titulares. Consulte os canais oficiais para regras e informações atualizadas.
