@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b17">
+  <meta name="description" content="Monte combinações para Mega-Sena, Mega da Virada, Dupla Sena e Lotofácil. Personalize dezenas, explore frequências históricas e gere seus jogos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Geradores de Loteria — Monte seus jogos">
+  <meta property="og:description" content="Quatro modalidades, volante interativo, geração aleatória e estatísticas históricas em uma experiência simples.">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <title>Geradores de Loteria | Monte seus jogos</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1511;--panel:#14231c;--panel2:#1a2c23;--line:#294236;--text:#f2f7f3;--muted:#b2c4b8;--green:#32c786;--green2:#16865a;--gold:#e7c77b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#1d4633 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand img{width:42px;height:42px}.brand span{color:var(--green)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:.92rem}.navlinks a{text-decoration:none}.hero{padding:82px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--green)}h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0 20px;max-width:720px}h1 em{font-style:normal;color:var(--green)}.lead{font-size:1.12rem;color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 18px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:800;transition:.2s}.btn-primary{background:var(--green);color:#082116;box-shadow:0 12px 32px #32c78630}.btn-primary:hover{background:#5bdfa4;transform:translateY(-2px)}.btn-secondary{border:1px solid #ffffff35;background:#ffffff09}.btn-secondary:hover{background:#ffffff16}.note{font-size:.82rem;color:#91a99a}.preview{background:linear-gradient(145deg,#1b3327,#101b15);border:1px solid #ffffff20;border-radius:26px;padding:22px;box-shadow:0 28px 80px #0008;transform:rotate(1deg)}.preview-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-bottom:20px}.live{color:var(--green);font-weight:700}.balls{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.ball{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#45d89a,#16865a);color:#062116;font-weight:900;font-size:clamp(.85rem,2vw,1.2rem);box-shadow:inset 0 2px 3px #ffffff60,0 5px 12px #0004}.preview-caption{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.section{padding:62px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}.section h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.04em;margin:10px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.game .emoji{font-size:1.8rem}.game h3{margin:10px 0 4px}.game p{margin:0;color:var(--muted);font-size:.9rem}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.feature b{display:block;margin:8px 0}.feature p{margin:0;color:var(--muted);font-size:.92rem}.ico{font-size:1.4rem}.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{border-top:2px solid var(--green);padding:16px 4px}.step strong{font-size:.78rem;color:var(--green);letter-spacing:.1em}.step h3{margin:8px 0}.step p{margin:0;color:var(--muted);font-size:.9rem}.cta{margin:44px 0 70px;padding:42px;border-radius:24px;border:1px solid #ffffff20;background:linear-gradient(110deg,#173b2b,#14231c);text-align:center}.cta h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}.cta p{color:var(--muted);margin:0 0 22px}.disclaimer{max-width:800px;margin:0 auto 30px;text-align:center;color:#91a99a;font-size:.8rem}.footer{border-top:1px solid #ffffff18;padding:24px 0 36px;color:#91a99a;font-size:.84rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:var(--muted)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:60px}.preview{max-width:560px;width:100%;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1100px)}.nav{height:66px}.navlinks{gap:12px;font-size:.8rem}.navlinks a:nth-child(2){display:none}.brand{font-size:.88rem}.brand img{width:36px;height:36px}.hero{padding:52px 0 40px}h1{font-size:2.7rem}.lead{font-size:1rem}.actions{display:grid}.btn{width:100%}.preview{padding:16px;border-radius:20px}.balls{gap:7px}.grid,.features,.how{grid-template-columns:1fr 1fr}.section{padding:44px 0}.game{padding:16px}.cta{padding:30px 18px;margin:30px 0 48px}.footer{display:block}.footer span{display:block;margin:6px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="./" aria-label="Geradores de Loteria - início"><img src="icons/icon.svg" alt=""><span>GERADORES</span> DE LOTERIA</a>
+    <nav class="navlinks" aria-label="Navegação principal"><a href="#modalidades">Modalidades</a><a href="#recursos">Recursos</a><a href="#como-usar">Como usar</a><a href="https://github.com/emerson2026git/loterica" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Seu próximo jogo começa aqui</div>
+        <h1>Mais controle para <em>montar seus jogos.</em></h1>
+        <p class="lead">Gere combinações para Mega-Sena, Mega da Virada, Dupla Sena e Lotofácil. Personalize dezenas, explore frequências históricas e compartilhe seus jogos em poucos passos.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="loterica.html">🎯 Abrir gerador agora <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="https://github.com/emerson2026git/loterica/archive/refs/heads/main.zip">↓ Baixar projeto (ZIP)</a>
+        </div>
+        <div class="note">Gratuito para usar • Sem cadastro • Funciona no navegador</div>
+      </div>
+      <div class="preview" aria-label="Exemplo ilustrativo de combinação numérica">
+        <div class="preview-top"><span>PRÉVIA DE COMBINAÇÃO</span><span class="live">● EXEMPLO</span></div>
+        <div class="balls"><span class="ball">04</span><span class="ball">11</span><span class="ball">19</span><span class="ball">27</span><span class="ball">38</span><span class="ball">56</span></div>
+        <div class="preview-caption"><span>Mega-Sena</span><span>Combinação ilustrativa</span></div>
+      </div>
+    </section>
+    <section class="section wrap" id="modalidades">
+      <div class="section-head"><div class="eyebrow">Escolha sua modalidade</div><h2>Quatro formas de começar</h2><p>Abra o gerador e selecione a modalidade que deseja utilizar.</p></div>
+      <div class="grid">
+        <article class="game"><div class="emoji">🍀</div><h3>Mega-Sena</h3><p>Personalize dezenas e monte combinações para os concursos regulares.</p></article>
+        <article class="game"><div class="emoji">🎆</div><h3>Mega da Virada</h3><p>A modalidade especial integrada à experiência da Mega-Sena.</p></article>
+        <article class="game"><div class="emoji">🎯</div><h3>Dupla Sena</h3><p>Gere combinações para uma modalidade com dois sorteios.</p></article>
+        <article class="game"><div class="emoji">✨</div><h3>Lotofácil</h3><p>Configure suas dezenas e monte seus jogos no volante interativo.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="recursos">
+      <div class="section-head"><div class="eyebrow">Ferramentas do aplicativo</div><h2>Você escolhe como montar</h2><p>Recursos para personalizar a geração e organizar suas combinações.</p></div>
+      <div class="features">
+        <article class="feature"><div class="ico">🎲</div><b>Geração aleatória</b><p>Crie combinações com aleatoriedade criptográfica fornecida pelo navegador.</p></article>
+        <article class="feature"><div class="ico">📊</div><b>Frequência histórica</b><p>Explore um modo de geração ponderado por frequências históricas de 10 anos.</p></article>
+        <article class="feature"><div class="ico">🎮</div><b>Volante interativo</b><p>Fixe dezenas que deseja manter ou exclua números da seleção.</p></article>
+        <article class="feature"><div class="ico">🔢</div><b>Vários jogos</b><p>Gere 1, 3 ou 5 combinações em uma única operação.</p></article>
+        <article class="feature"><div class="ico">📋</div><b>Copiar e compartilhar</b><p>Leve suas combinações para onde quiser com praticidade.</p></article>
+        <article class="feature"><div class="ico">🌙</div><b>Preferências locais</b><p>Escolha o tema e mantenha preferências e histórico no navegador.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="como-usar">
+      <div class="section-head"><div class="eyebrow">Comece em instantes</div><h2>Como usar</h2><p>Sem cadastro e sem instalação para começar no navegador.</p></div>
+      <div class="how">
+        <article class="step"><strong>PASSO 01</strong><h3>Abra o gerador</h3><p>Clique no botão e entre diretamente no aplicativo.</p></article>
+        <article class="step"><strong>PASSO 02</strong><h3>Escolha a modalidade</h3><p>Selecione a loteria e configure a quantidade de dezenas.</p></article>
+        <article class="step"><strong>PASSO 03</strong><h3>Personalize</h3><p>Fixe ou exclua números e escolha o método de geração.</p></article>
+        <article class="step"><strong>PASSO 04</strong><h3>Gere e compartilhe</h3><p>Confira os jogos e copie ou compartilhe suas combinações.</p></article>
+      </div>
+    </section>
+    <section class="wrap cta">
+      <h2>Pronto para montar suas combinações?</h2>
+      <p>Abra o aplicativo e comece agora. É rápido, simples e gratuito.</p>
+      <a class="btn btn-primary" href="loterica.html">Abrir Geradores de Loteria →</a>
+    </section>
+    <p class="wrap disclaimer">Aviso: este é um gerador independente de combinações. Não realiza apostas nem pagamentos e não possui vínculo oficial com a CAIXA. Frequências passadas não preveem resultados futuros nem aumentam as probabilidades matemáticas de premiação. Jogue com responsabilidade.</p>
+  </main>
+  <footer class="wrap footer"><span>© <span id="year"></span> Geradores de Loteria · Projeto independente de Emerson S Ferreira</span><span><a href="https://github.com/emerson2026git/loterica">Código-fonte no GitHub</a> · <a href="loterica.html">Abrir aplicativo</a></span></footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
