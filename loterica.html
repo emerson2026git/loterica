@@ -300,21 +300,64 @@
       .seg-edition button[data-edition="virada"][aria-pressed="true"] {
         background: var(--fix); color: var(--fix-ink);
       }
-      .cotas-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .cotas-grid {
-        display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; max-width: 420px;
+      .field-cotas { flex: 1 1 320px; max-width: 460px; min-width: min(100%, 280px); }
+      .cotas-picker { display: flex; flex-direction: column; gap: 8px; }
+      .cotas-stepper {
+        display: flex; align-items: stretch; gap: 8px;
+        background: var(--surface-2); border-radius: 16px; padding: 6px;
       }
-      .cotas-grid button {
-        appearance: none; cursor: pointer; font-family: inherit;
-        aspect-ratio: 1; min-height: 36px; border-radius: 50%;
-        border: 1.5px solid var(--line); background: var(--surface);
-        color: var(--ink-soft); font-weight: 700; font-size: .82rem;
-        display: grid; place-items: center; padding: 0;
-        transition: background .12s ease, color .12s ease, border-color .12s ease;
+      .cotas-step {
+        appearance: none; cursor: pointer; font-family: "Sora", sans-serif;
+        flex: none; width: 52px; min-height: 52px; border-radius: 12px;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-size: 1.7rem; font-weight: 700; line-height: 1; padding: 0;
       }
-      .cotas-grid button:hover { border-color: var(--accent); }
-      .cotas-grid button[aria-pressed="true"] {
-        background: var(--accent); border-color: var(--accent); color: #fff;
+      .cotas-step:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); }
+      .cotas-step:disabled { opacity: .35; cursor: default; }
+      .field label.cotas-readout {
+        flex: 1; min-width: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 0;
+        margin: 0; text-transform: none; letter-spacing: 0; font-weight: 700;
+      }
+      .cotas-input {
+        width: 100%; border: 0; background: transparent; color: var(--ink);
+        font-family: "Sora", sans-serif; font-size: 1.7rem; font-weight: 800;
+        text-align: center; padding: 0; min-height: 34px; line-height: 1.1;
+        -moz-appearance: textfield;
+      }
+      .cotas-input:focus { outline: none; }
+      .cotas-input::-webkit-outer-spin-button,
+      .cotas-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .cotas-unit {
+        font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+        text-transform: uppercase; color: var(--ink-soft); line-height: 1.2;
+      }
+      .cotas-range {
+        -webkit-appearance: none; appearance: none;
+        width: 100%; height: 36px; margin: 0; background: transparent; cursor: pointer;
+        accent-color: var(--accent);
+      }
+      .cotas-range:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .cotas-range::-webkit-slider-runnable-track {
+        height: 8px; border-radius: 999px; background: var(--line);
+      }
+      .cotas-range::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 28px; height: 28px; margin-top: -10px; border-radius: 50%;
+        background: var(--accent); border: 3px solid var(--surface);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+      }
+      .cotas-range::-moz-range-track {
+        height: 8px; border-radius: 999px; background: var(--line); border: 0;
+      }
+      .cotas-range::-moz-range-thumb {
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--accent); border: 3px solid var(--surface);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+      }
+      .cotas-scale {
+        display: flex; justify-content: space-between; margin-top: -4px;
+        font-size: .75rem; font-weight: 700; color: var(--ink-soft);
       }
       .guidelines-box {
         background: var(--surface-2); border: 1px solid var(--line);
@@ -411,8 +454,7 @@
         .tab .tab-sub { font-size: .74rem; line-height: 1.25; }
         .ball { width: 47px; height: 47px; font-size: 1.05rem; }
         .grid-nums { grid-template-columns: repeat(6, 1fr); max-width: none; }
-        .cotas-grid { grid-template-columns: repeat(6, 1fr); max-width: none; }
-        .cotas-grid button { min-height: 40px; }
+        .field-cotas { max-width: none; width: 100%; flex: 0 0 auto; }
         .fgrid { grid-template-columns: repeat(5, 1fr); max-width: none; }
         .btn-generate { width: 100%; justify-content: center; }
         .controls { flex-direction: column; align-items: stretch; }
@@ -853,10 +895,9 @@
         var playTypeHtml = "";
         var cotasHtml = "";
         if (hasBolao) {
-          var cotaBtns = "";
-          for (var c = g.rules.bolao.cotasMin; c <= g.rules.bolao.cotasMax; c++) {
-            cotaBtns += '<button type="button" data-cota="' + c + '" aria-pressed="' + (s.cotas === c ? "true" : "false") + '" aria-label="' + c + (c === 1 ? ' pessoa' : ' pessoas') + '">' + pad(c) + '</button>';
-          }
+          var minCotas = g.rules.bolao.cotasMin;
+          var maxCotas = g.rules.bolao.cotasMax;
+          var cotaUnit = s.cotas === 1 ? "pessoa" : "pessoas";
           playTypeHtml =
             '<div class="field"><span class="field-label" id="playlabel-' + key + '">Tipo de aposta</span>' +
               '<div class="seg seg-playtype" role="group" aria-labelledby="playlabel-' + key + '">' +
@@ -864,8 +905,20 @@
                 '<button type="button" data-playtype="bolao" aria-pressed="' + (s.playType === "bolao" ? "true" : "false") + '">Bolão</button>' +
               '</div></div>';
           cotasHtml =
-            '<div class="field field-cotas"' + (s.playType === "bolao" ? '' : ' hidden') + '><span class="field-label" id="cotaslabel-' + key + '">Pessoas no bolão (' + g.rules.bolao.cotasMin + ' a ' + g.rules.bolao.cotasMax + ')</span>' +
-              '<div class="cotas-grid" role="group" aria-labelledby="cotaslabel-' + key + '">' + cotaBtns + '</div></div>';
+            '<div class="field field-cotas"' + (s.playType === "bolao" ? '' : ' hidden') + '>' +
+              '<span class="field-label" id="cotaslabel-' + key + '">Pessoas no bolão (' + minCotas + ' a ' + maxCotas + ')</span>' +
+              '<div class="cotas-picker">' +
+                '<div class="cotas-stepper">' +
+                  '<button type="button" class="cotas-step cotas-minus" aria-label="Diminuir uma pessoa"' + (s.cotas <= minCotas ? ' disabled' : '') + '>−</button>' +
+                  '<label class="cotas-readout">' +
+                    '<input class="cotas-input" type="number" inputmode="numeric" enterkeyhint="done" min="' + minCotas + '" max="' + maxCotas + '" step="1" value="' + s.cotas + '" aria-labelledby="cotaslabel-' + key + '" />' +
+                    '<span class="cotas-unit">' + cotaUnit + '</span>' +
+                  '</label>' +
+                  '<button type="button" class="cotas-step cotas-plus" aria-label="Aumentar uma pessoa"' + (s.cotas >= maxCotas ? ' disabled' : '') + '>+</button>' +
+                '</div>' +
+                '<input class="cotas-range" type="range" min="' + minCotas + '" max="' + maxCotas + '" step="1" value="' + s.cotas + '" aria-labelledby="cotaslabel-' + key + '" />' +
+                '<div class="cotas-scale" aria-hidden="true"><span>' + minCotas + '</span><span>' + maxCotas + '</span></div>' +
+              '</div></div>';
         }
 
         var gridBtns = "";
@@ -991,7 +1044,11 @@
         var edBtns = panel.querySelectorAll(".seg-edition button");
         var playTypeBtns = panel.querySelectorAll(".seg-playtype button");
         var cotasField = panel.querySelector(".field-cotas");
-        var cotaPresetBtns = panel.querySelectorAll(".cotas-grid button");
+        var cotaMinus = panel.querySelector(".cotas-minus");
+        var cotaPlus = panel.querySelector(".cotas-plus");
+        var cotaInput = panel.querySelector(".cotas-input");
+        var cotaRange = panel.querySelector(".cotas-range");
+        var cotaUnitEl = panel.querySelector(".cotas-unit");
         var batchLabelEl = panel.querySelector("#batchlabel-" + key);
         var guidelinesEl = panel.querySelector(".guidelines-box");
         var panelTitle = panel.querySelector(".panel-title");
@@ -1262,6 +1319,16 @@
             });
           });
 
+          function syncCotasUi() {
+            var v = String(s.cotas);
+            var minC = g.rules.bolao.cotasMin, maxC = g.rules.bolao.cotasMax;
+            if (cotaRange && cotaRange.value !== v) cotaRange.value = v;
+            if (cotaInput && document.activeElement !== cotaInput && cotaInput.value !== v) cotaInput.value = v;
+            if (cotaUnitEl) cotaUnitEl.textContent = s.cotas === 1 ? "pessoa" : "pessoas";
+            if (cotaMinus) cotaMinus.disabled = s.cotas <= minC;
+            if (cotaPlus) cotaPlus.disabled = s.cotas >= maxC;
+          }
+
           function updateCotas(val) {
             var minC = g.rules.bolao.cotasMin, maxC = g.rules.bolao.cotasMax;
             var parsed = parseInt(val, 10);
@@ -1269,19 +1336,35 @@
             if (parsed < minC) parsed = minC;
             if (parsed > maxC) parsed = maxC;
             s.cotas = parsed;
-            cotaPresetBtns.forEach(function (x) {
-              x.setAttribute("aria-pressed", parseInt(x.getAttribute("data-cota"), 10) === parsed ? "true" : "false");
-            });
+            syncCotasUi();
             renderGuidelines();
             renderResult(false);
             saveStorage();
           }
 
-          cotaPresetBtns.forEach(function (b) {
-            b.addEventListener("click", function () {
-              updateCotas(b.getAttribute("data-cota"));
+          if (cotaMinus) {
+            cotaMinus.addEventListener("click", function () { updateCotas(s.cotas - 1); });
+          }
+          if (cotaPlus) {
+            cotaPlus.addEventListener("click", function () { updateCotas(s.cotas + 1); });
+          }
+          if (cotaRange) {
+            cotaRange.addEventListener("input", function () { updateCotas(cotaRange.value); });
+          }
+          if (cotaInput) {
+            cotaInput.addEventListener("input", function () {
+              if (cotaInput.value === "") return;
+              var parsed = parseInt(cotaInput.value, 10);
+              if (!isNaN(parsed) && parsed >= g.rules.bolao.cotasMin && parsed <= g.rules.bolao.cotasMax) {
+                updateCotas(parsed);
+              }
             });
-          });
+            cotaInput.addEventListener("change", function () { updateCotas(cotaInput.value); });
+            cotaInput.addEventListener("blur", function () {
+              if (cotaInput.value === "" || isNaN(parseInt(cotaInput.value, 10))) cotaInput.value = String(s.cotas);
+              else updateCotas(cotaInput.value);
+            });
+          }
         }
 
         edBtns.forEach(function (b) {
